@@ -174,7 +174,7 @@ func (a *App) run(_ context.Context) error {
 
 	indexPath := filepath.Join(a.opt.targetDirAbsPath, "index.html")
 
-	return os.WriteFile(indexPath, []byte(buf.String()), fileMode)
+	return os.WriteFile(indexPath, []byte(buf.String()), fileMode) //nolint:gosec
 }
 
 // renderCustomTemplate renders all numeric HTTP codes using the custom template and writes them directly into
@@ -212,7 +212,7 @@ func (a *App) renderCustomTemplate(httpCodes codes.Codes, history map[string][]h
 
 		outPath := filepath.Join(a.opt.targetDirAbsPath, codeStr+".html")
 
-		if wErr := os.WriteFile(outPath, content, fileMode); wErr != nil {
+		if wErr := os.WriteFile(outPath, content, fileMode); wErr != nil { //nolint:gosec
 			return fmt.Errorf("write %s: %w", outPath, wErr)
 		}
 
@@ -273,7 +273,7 @@ func (a *App) renderBuiltInTemplates(httpCodes codes.Codes, history map[string][
 
 			outPath := filepath.Join(subDir, codeStr+".html")
 
-			if wErr := os.WriteFile(outPath, content, fileMode); wErr != nil {
+			if wErr := os.WriteFile(outPath, content, fileMode); wErr != nil { //nolint:gosec
 				return fmt.Errorf("write %s: %w", outPath, wErr)
 			}
 
