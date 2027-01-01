@@ -46,7 +46,7 @@ jobs:
       - uses: golangci/golangci-lint-action@v10
         with:
           # renovate: source=github-releases name=golangci/golangci-lint extractVersion=^(?<version>v.+)$
-          version: v2.15.0
+          version: v2.16.0
 
   go-test:
     name: Run unit tests
